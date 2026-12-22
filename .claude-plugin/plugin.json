@@ -1,0 +1,16 @@
+{
+  "name": "quiero-licitar",
+  "displayName": "Quiero Licitar",
+  "version": "1.0.0",
+  "description": "Licitaciones públicas de España: busca por sector, comunidad, importe y plazo, consulta la solvencia que piden y revisa las que encajan con tu empresa. Requiere una cuenta de Quiero Licitar con el conector incluido.",
+  "author": { "name": "Quiero Licitar", "email": "info@quierolicitar.com", "url": "https://quierolicitar.com" },
+  "homepage": "https://quierolicitar.com/conectar",
+  "repository": "https://github.com/DrNicoM/quiero-licitar-conector",
+  "license": "MIT",
+  "keywords": ["licitaciones", "contratacion-publica", "contratos-publicos", "solvencia", "pliegos", "public-procurement", "tenders", "spain"],
+  "icon": "./assets/icon.png",
+  "documentationUrl": "https://quierolicitar.com/conectar",
+  "supportUrl": "https://quierolicitar.com/contacto",
+  "privacyPolicyUrl": "https://quierolicitar.com/privacidad",
+  "termsOfServiceUrl": "https://quierolicitar.com/condiciones"
+}

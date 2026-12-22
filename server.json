@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.quierolicitar/licitaciones",
+  "title": "Quiero Licitar",
+  "description": "Licitaciones públicas de España: búsqueda, solvencia y encaje con tu empresa",
+  "websiteUrl": "https://quierolicitar.com/conectar",
+  "repository": {
+    "url": "https://github.com/DrNicoM/quiero-licitar-conector",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/DrNicoM/quiero-licitar-conector/main/assets/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://quierolicitar.com/mcp"
+    }
+  ]
+}

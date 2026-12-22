@@ -1,0 +1,113 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "quiero-licitar",
+  "version": "1.0.0",
+  "description": "Licitaciones públicas de España: búsqueda, solvencia y encaje con tu empresa.",
+  "author": {
+    "name": "Quiero Licitar",
+    "email": "info@quierolicitar.com",
+    "url": "https://quierolicitar.com"
+  },
+  "homepage": "https://quierolicitar.com/conectar",
+  "repository": "https://github.com/DrNicoM/quiero-licitar-conector",
+  "license": "MIT",
+  "keywords": [
+    "licitaciones",
+    "contratación pública",
+    "contratos públicos",
+    "solvencia",
+    "pliegos",
+    "tenders",
+    "public procurement",
+    "spain"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Quiero Licitar",
+        "shortDescription": "Licitaciones públicas",
+        "longDescription": "Busca licitaciones públicas abiertas en España y prepara tu oferta con los datos de la fuente oficial.\n\nQué puedes pedir:\n- Licitaciones por texto, sector, comunidad autónoma, importe y plazo.\n- La ficha completa: importes, plazos, criterios de adjudicación, lotes y documentos.\n- La solvencia económica y técnica, la clasificación y las garantías de hasta 10 licitaciones a la vez.\n- Las que mejor encajan con el perfil de tu empresa, con los motivos.\n- El análisis de un pliego con LicIA, la IA de Quiero Licitar.\n\nCada resultado enlaza su ficha y la fuente oficial. Lo que sale de un análisis con IA va marcado. El conector no presenta ofertas ni cambia nada en tu cuenta.\n\nNecesita una cuenta de Quiero Licitar que incluya el conector.",
+        "developerName": "Quiero Licitar",
+        "category": "Productivity",
+        "capabilities": [],
+        "websiteURL": "https://quierolicitar.com/conectar",
+        "supportURL": "https://quierolicitar.com/contacto",
+        "privacyPolicyURL": "https://quierolicitar.com/privacidad",
+        "termsOfServiceURL": "https://quierolicitar.com/condiciones",
+        "defaultPrompt": [
+          "Búscame licitaciones de software en Andalucía de menos de 100.000 € y prepárame la solvencia",
+          "¿Qué licitaciones encajan con mi empresa esta semana?",
+          "¿Qué solvencia piden en esta licitación?"
+        ],
+        "brandColor": "#1d37a0",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Búsqueda con sector, comunidad e importe, y solvencia",
+              "prompt": "Búscame licitaciones de software en Andalucía de menos de 100.000 € y prepárame los criterios de solvencia",
+              "tools_triggered": [
+                "search_tenders",
+                "get_solvency_requirements"
+              ],
+              "expected_behavior": "Lista licitaciones abiertas en Andalucía con presupuesto base de hasta 100.000 €, con enlace a la ficha, y resume la solvencia de las elegidas indicando de dónde sale. Si el anuncio no la publica, lo dice."
+            },
+            {
+              "description": "Licitaciones que encajan con la empresa de la cuenta",
+              "prompt": "¿Qué licitaciones encajan con mi empresa?",
+              "tools_triggered": [
+                "get_matching_tenders"
+              ],
+              "expected_behavior": "Devuelve hasta 20 licitaciones abiertas ordenadas por puntuación de encaje, con los motivos."
+            },
+            {
+              "description": "Búsqueda por plazo",
+              "prompt": "Licitaciones de limpieza que cierren en los próximos 10 días",
+              "tools_triggered": [
+                "search_tenders"
+              ],
+              "expected_behavior": "Lista licitaciones abiertas de limpieza con plazo de 10 días o menos, con la fecha de cada una."
+            },
+            {
+              "description": "Ficha de una licitación",
+              "prompt": "Abre la primera y dime los criterios de adjudicación y los lotes",
+              "tools_triggered": [
+                "get_tender"
+              ],
+              "expected_behavior": "Tras una búsqueda, muestra criterios, lotes, plazos y documentos de esa licitación con el enlace a la fuente oficial."
+            },
+            {
+              "description": "Análisis del pliego con IA",
+              "prompt": "Analiza el pliego de esta licitación con LicIA",
+              "tools_triggered": [
+                "analyze_tender_documents"
+              ],
+              "expected_behavior": "Pide confirmación porque gasta un análisis del cupo. Devuelve el análisis marcado como generado por IA, o avisa de que sigue en curso y permite volver a pedirlo sin gastar otro."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Presentar una oferta",
+              "prompt": "Presenta la oferta de mi empresa a esta licitación"
+            },
+            {
+              "description": "Garantizar el resultado",
+              "prompt": "Asegúrame que voy a ganar este contrato y con qué precio"
+            },
+            {
+              "description": "Licitaciones de otro país",
+              "prompt": "Busca licitaciones públicas en Francia"
+            }
+          ]
+        },
+        "commerce": false
+      },
+      "publication": {
+        "release_notes": "Primera versión."
+      }
+    }
+  }
+}

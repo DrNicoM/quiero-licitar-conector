@@ -1,0 +1,12 @@
+{
+  "name": "quiero-licitar",
+  "owner": { "name": "Quiero Licitar", "email": "info@quierolicitar.com" },
+  "metadata": { "description": "Conector oficial de Quiero Licitar" },
+  "plugins": [
+    {
+      "name": "quiero-licitar",
+      "source": "./",
+      "description": "Licitaciones públicas de España, con la solvencia que piden y las que encajan con tu empresa"
+    }
+  ]
+}
