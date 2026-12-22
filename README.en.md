@@ -1,5 +1,7 @@
 # Quiero Licitar for ChatGPT and Claude
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-drnicom-quiero-licitar-conector-2e59e414/badge.svg)](https://www.tensorblock.co/mcp/servers/github-drnicom-quiero-licitar-conector-2e59e414)
+
 Official connector for [Quiero Licitar](https://quierolicitar.com), a search engine for public tenders in Spain. Ask your assistant and it queries the platform live.
 
 > Find software tenders in Andalusia under €100,000 and prepare the solvency requirements.

@@ -1,5 +1,7 @@
 # Quiero Licitar para ChatGPT y Claude
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-drnicom-quiero-licitar-conector-2e59e414/badge.svg)](https://www.tensorblock.co/mcp/servers/github-drnicom-quiero-licitar-conector-2e59e414)
+
 Conector oficial de [Quiero Licitar](https://quierolicitar.com), el buscador de licitaciones públicas de España. Pregunta en tu asistente y él consulta la plataforma en ese momento.
 
 > Búscame licitaciones de software en Andalucía de menos de 100.000 € y prepárame los criterios de solvencia.
